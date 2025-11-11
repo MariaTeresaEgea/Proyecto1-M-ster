@@ -1,0 +1,172 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*  VARIABLES  */
+:root {
+  --color-principal: #64d8cb;
+  --color-oscuro: #1a1a1a;
+  --color-claro: #f5f5f5;
+  --fuente-principal: 'Times New Roman', serif;
+}
+
+/*  ESTILOS GENERALES  */
+body {
+  font-family: var(--fuente-principal);
+  background-color: var(--color-claro);
+  color: var(--color-oscuro);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  color: var(--color-oscuro);
+  margin-bottom: 0.5em;
+}
+
+section {
+  padding: 4rem 2rem;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/*  HEADER  */
+header {
+  background-color: var(--color-oscuro);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+header .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: var(--color-principal);
+}
+
+/*  HERO  */
+.hero {
+  background: linear-gradient(to right, var(--color-principal), #8be3d8);
+  color: var(--color-oscuro);
+  text-align: center;
+  padding: 6rem 2rem;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+}
+
+.hero p {
+  font-style: italic;
+}
+
+/*  SOBRE MÍ  */
+.sobre-mi {
+  background-color: white;
+  border-left: 5px solid var(--color-principal);
+}
+
+/*  PORTAFOLIO (GRID)  */
+.grid-portafolio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.proyecto {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  padding: 1rem;
+  text-align: center;
+}
+
+.proyecto img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/*  CONTACTO */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+input, textarea {
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: var(--fuente-principal);
+}
+
+button {
+  background-color: var(--color-principal);
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #4dc9ba;
+}
+
+/*  FOOTER  */
+footer {
+  background-color: var(--color-oscuro);
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+footer a {
+  color: var(--color-principal);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/*  RESPONSIVE  */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+}
