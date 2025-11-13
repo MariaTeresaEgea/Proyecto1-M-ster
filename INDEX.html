@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portafolio profesional de abogada y desarrolladora web. Proyectos, experiencia y contacto.">
-  <meta name="author" content="Tu Nombre">
+  <meta name="author" content="María Teresa">
   <meta name="keywords" content="abogada, desarrolladora web, portafolio, HTML, CSS, proyectos">
   <title>Portafolio Profesional - Tu Nombre</title>
   <link rel="stylesheet" href="styles.css">
@@ -24,11 +24,13 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-content">
-      <h1>Abogada & Desarrolladora Web</h1>
-      <p>Combinando el rigor del Derecho con la precisión del código.</p>
-    </div>
-  </section>
+  <img src="img/1.jpg" alt="Foto de María Teresa Egea" class="hero-foto">
+
+  <div class="hero-content">
+    <h1>Abogada & Desarrolladora Web</h1>
+    <p>Combinando el rigor del Derecho con la precisión del código.</p>
+  </div>
+</section>
 
   <!-- SOBRE MÍ -->
   <main>
@@ -45,25 +47,25 @@
       <h2>Proyectos Destacados</h2>
       <div class="grid-portafolio">
         <article class="proyecto">
-          <img src="https://via.placeholder.com/300x200" alt="Proyecto 1">
+          <img src="img/2.png" alt="Proyecto 1">
           <h3>Gestor Legal Online</h3>
           <p>Aplicación web que automatiza contratos y gestiona expedientes jurídicos.</p>
         </article>
 
         <article class="proyecto">
-          <img src="https://via.placeholder.com/300x200" alt="Proyecto 2">
+          <img src="img/2.png" alt="Proyecto 2">
           <h3>Plataforma de Asesoría</h3>
           <p>Portal responsive para ofrecer servicios legales con chat en vivo.</p>
         </article>
 
         <article class="proyecto">
-          <img src="https://via.placeholder.com/300x200" alt="Proyecto 3">
+          <img src="img/2.png" alt="Proyecto 3">
           <h3>Dashboard de Clientes</h3>
           <p>Sistema en línea para la gestión de clientes y seguimiento de casos.</p>
         </article>
 
         <article class="proyecto">
-          <img src="https://via.placeholder.com/300x200" alt="Proyecto 4">
+          <img src="img/2.png" alt="Proyecto 4">
           <h3>Portafolio Web Personal</h3>
           <p>Diseño web elegante con enfoque en marca personal y presentación profesional.</p>
         </article>
@@ -71,31 +73,160 @@
     </section>
 
     <!-- CONTACTO -->
-    <section id="contacto" class="contacto">
-      <h2>Contacto</h2>
-      <form>
-        <label for="nombre">Nombre</label>
-        <input type="text" id="nombre" name="nombre" required>
+    <!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contacto</title>
 
-        <label for="email">Correo Electrónico</label>
-        <input type="email" id="email" name="email" required>
+  <style>
+    body{font-family: Arial, sans-serif; background:#f5f5f5; margin:40px;}
+    .container{max-width:650px; margin:auto; background:#fff; padding:25px; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,0.1);}
+    label{font-weight:600; display:block; margin-bottom:6px;}
+    input[type=text],input[type=email],textarea{
+      width:100%; padding:10px; border:1px solid #ccc; border-radius:6px; margin-bottom:15px;
+    }
+    .consent{display:flex; gap:10px; align-items:flex-start; margin-bottom:15px;}
+    button{background:#0066ff; color:#fff; padding:10px 18px; border:none; border-radius:6px; cursor:pointer; font-weight:600;}
+    .error{color:#b00020; margin-top:10px;}
+    .success{color:green; margin-top:10px;}
+  </style>
+</head>
 
-        <label for="mensaje">Mensaje</label>
-        <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+<body>
+  <div class="container">
+    <h1>Contacto</h1>
+    <p>Rellena el formulario y acepta la Política de Privacidad para enviar tu mensaje.</p>
 
-        <button type="submit">Enviar</button>
-      </form>
-    </section>
-  </main>
+    <form id="contactForm" action="/submit-contact" method="POST">
+      
+      <label for="name">Nombre</label>
+      <input id="name" name="name" type="text" required />
 
-  <!-- FOOTER -->
-  <footer>
-    <p>© 2025 María Teresa Egea Valera | Abogada & Desarrolladora Web</p>
-    <div class="social">
-      <a href="#" aria-label="LinkedIn">LinkedIn</a> |
-      <a href="#" aria-label="GitHub">GitHub</a> |
-      <a href="#" aria-label="Correo">Email</a>
-    </div>
-  </footer>
+      <label for="email">Correo electrónico</label>
+      <input id="email" name="email" type="email" required />
+
+      <label for="message">Mensaje</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <div class="consent">
+        <input id="privacyConsent" name="privacyConsent" type="checkbox" required />
+        <p>
+          He leído y acepto la 
+          <a href="/politica-privacidad" target="_blank">Política de Privacidad</a>
+          y autorizo el tratamiento de mis datos para las finalidades indicadas.
+        </p>
+      </div>
+
+      <!-- Campos ocultos que registran el consentimiento -->
+      <input type="hidden" name="consent_given" value="">
+      <input type="hidden" name="consent_timestamp" value="">
+      <input type="hidden" name="consent_user_agent" value="">
+
+      <button type="submit">Enviar</button>
+
+      <div id="msg"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", function (e) {
+      const consent = document.getElementById("privacyConsent");
+
+      if (!consent.checked) {
+        e.preventDefault();
+        msg.innerHTML = '<div class="error">Debes aceptar la Política de Privacidad para continuar.</div>';
+        return;
+      }
+
+      // Rellenar campos ocultos
+      form.querySelector('input[name="consent_given"]').value = "true";
+      form.querySelector('input[name="consent_timestamp"]').value = new Date().toISOString();
+      form.querySelector('input[name="consent_user_agent"]').value = navigator.userAgent;
+    });
+  </script>
+
 </body>
 </html>
+ <!-- FOOTER -->
+<footer class="site-footer">
+  <p class="footer-copy">
+    © 2025 María Teresa Egea Valera · Abogada & Desarrolladora Web
+  </p>
+
+  <div class="footer-social">
+    <a href="https://www.linkedin.com/in/maria-teresa-e-320758183/" 
+       target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de María Teresa Egea Valera">
+       LinkedIn
+    </a>
+    <span class="separator">·</span>
+    <a href="https://github.com/MariaTeresaEgea" 
+       target="_blank" rel="noopener noreferrer" aria-label="GitHub de María Teresa Egea Valera">
+       GitHub
+    </a>
+    <span class="separator">·</span>
+    <a href="mailto:mariateresaegeavalera@gmail.com" 
+       aria-label="Enviar correo a María Teresa Egea Valera">
+       Correo
+    </a>
+  </div>
+
+  <div class="footer-links">
+    <a href="aviso-legal.html">Aviso Legal</a>
+    <a href="privacidad.html">Política de Privacidad</a>
+    <a href="cookies.html">Política de Cookies</a>
+  </div>
+</footer>
+
+
+<!-- ✅ POPUP DE COOKIES (debe ir antes del script) -->
+<div id="cookie-popup" class="cookie-popup">
+  <div class="cookie-popup-content">
+    <h3>🍪 Política de Cookies</h3>
+    <p>
+      Utilizamos cookies propias y de terceros para mejorar tu experiencia,
+      analizar el tráfico y personalizar el contenido. Puedes aceptarlas o
+      rechazarlas según tus preferencias.
+    </p>
+
+    <div class="cookie-buttons">
+      <button id="accept-cookies" class="btn accept">Aceptar</button>
+      <button id="reject-cookies" class="btn reject">Rechazar</button>
+      <a href="cookies.html" class="btn more" target="_blank">Más información</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ✅ SCRIPT DE COOKIES (debe ir DESPUÉS del popup) -->
+<script>
+  const popup = document.getElementById("cookie-popup");
+  const acceptBtn = document.getElementById("accept-cookies");
+  const rejectBtn = document.getElementById("reject-cookies");
+
+  // Mostrar el popup si no existe consentimiento previo
+  if (!localStorage.getItem("cookie-consent")) {
+    setTimeout(() => {
+      popup.classList.add("show");
+    }, 500);
+  }
+
+  function hidePopup() {
+    popup.classList.remove("show");
+    setTimeout(() => popup.remove(), 300); // Elimina el elemento tras animación
+  }
+
+  acceptBtn.addEventListener("click", () => {
+    localStorage.setItem("cookie-consent", "accepted");
+    hidePopup();
+  });
+
+  rejectBtn.addEventListener("click", () => {
+    localStorage.setItem("cookie-consent", "rejected");
+    hidePopup();
+  });
+</script>
